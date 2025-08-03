@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>🎉 Birthday Surprise Mission 🎂</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Roboto&display=swap');
+
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: linear-gradient(135deg, #f8b500, #ff6f91);
+      font-family: 'Roboto', sans-serif;
+      color: white;
+      overflow-x: hidden;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .container {
+      background: rgba(255 255 255 / 0.15);
+      backdrop-filter: blur(15px);
+      border-radius: 25px;
+      max-width: 480px;
+      width: 100%;
+      padding: 40px 30px;
+      box-shadow: 0 15px 40px rgb(0 0 0 / 0.35);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      animation: fadeInUp 1s ease forwards;
+      opacity: 0;
+    }
+
+    h1 {
+      font-family: 'Pacifico', cursive;
+      font-size: 3.5rem;
+      margin-bottom: 10px;
+      text-shadow: 3px 3px 10px #9b3e00;
+      animation: fadeInDown 1s ease forwards;
+    }
+
+    p.lead {
+      font-size: 1.3rem;
+      margin: 20px 0 40px;
+      font-weight: 600;
+      text-shadow: 1px 1px 5px rgba(0,0,0,0.5);
+    }
+
+    button {
+      background-color: #fff;
+      color: #ff6f91;
+      border: none;
+      padding: 18px 40px;
+      font-size: 1.3rem;
+      border-radius: 15px;
+      font-weight: 700;
+      box-shadow: 3px 3px 12px #9b3e00;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      user-select: none;
+    }
+    button:hover {
+      background-color: #f8b500;
+      color: white;
+      box-shadow: 0 0 20px #f8b500;
+      transform: scale(1.08);
+    }
+
+    label {
+      font-weight: 700;
+      font-size: 1.1rem;
+      display: block;
+      margin-bottom: 12px;
+      text-shadow: 1px 1px 4px rgba(0,0,0,0.4);
+      text-align: left;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 12px 15px;
+      border-radius: 12px;
+      border: none;
+      font-size: 1.1rem;
+      margin-bottom: 30px;
+      box-sizing: border-box;
+      transition: box-shadow 0.3s ease;
+    }
+    input[type="text"]:focus {
+      outline: none;
+      box-shadow: 0 0 10px #ff6f91;
+      background-color: #fff7f7;
+      color: #333;
+    }
+
+    /* Sections */
+    .section {
+      display: none;
+      opacity: 0;
+      transition: opacity 0.7s ease;
+    }
+    .section.active {
+      display: block;
+      opacity: 1;
+    }
+
+    /* Animations */
+    @keyframes fadeInUp {
+      0% {opacity: 0; transform: translateY(40px);}
+      100% {opacity: 1; transform: translateY(0);}
+    }
+    @keyframes fadeInDown {
+      0% {opacity: 0; transform: translateY(-40px);}
+      100% {opacity: 1; transform: translateY(0);}
+    }
+
+    /* Confetti styles */
+    .confetti {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      background-color: #ff6f91;
+      opacity: 0.9;
+      pointer-events: none;
+      z-index: 9999;
+      will-change: transform;
+      border-radius: 3px;
+      animation: confetti-fall linear forwards;
+    }
+    .confetti:nth-child(2n) {
+      background-color: #f8b500;
+      width: 12px;
+      height: 12px;
+    }
+    @keyframes confetti-fall {
+      0% {
+        opacity: 1;
+        transform: translateY(0) rotate(0deg);
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(100vh) rotate(360deg);
+      }
+    }
+
+    /* Fireworks container */
+    #fireworks {
+      pointer-events: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 10000;
+      overflow: visible;
+    }
+
+    /* Music toggle */
+    #music-toggle {
+      position: absolute;
+      top: 15px;
+      right: 20px;
+      background: rgba(255 255 255 / 0.3);
+      border-radius: 50%;
+      width: 45px;
+      height: 45px;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ff6f91;
+      font-weight: bold;
+      font-size: 1.4rem;
+      box-shadow: 0 0 8px #ff6f91;
+      transition: background-color 0.3s ease;
+      user-select: none;
+    }
+    #music-toggle:hover {
+      background-color: #ff6f91;
+      color: white;
+      box-shadow: 0 0 15px #f8b500;
+    }
+
+  </style>
+</head>
+<body>
+
+  <button id="music-toggle" title="Toggle background music">🔈</button>
+
+  <div class="container" id="welcome-section">
+    <h1>Happy Birthday!</h1>
+    <p class="lead">Welcome to your special surprise mission! Are you ready?</p>
+    <button id="start-mission-btn">Start Mission</button>
+  </div>
+
+  <div class="container section" id="mission-section">
+    <h1>Mission</h1>
+    <p class="lead">Your mission: Guess the secret birthday code to unlock the next step.</p>
+    <label for="mission-input">Enter the secret code:</label>
+    <input type="text" id="mission-input" placeholder="Hint: It's the word 'cake'" />
+    <button id="submit-mission-btn">Submit Mission</button>
+  </div>
+
+  <div class="container section" id="quiz-section">
+    <h1>Quiz Time!</h1>
+    <p class="lead">Answer this question correctly to see your surprise 🎁</p>
+    <form id="quiz-form" autocomplete="off">
+      <label for="q1">When was Quaid-e-Azam born? (Year)</label>
+      <input type="text" id="q1" placeholder="Enter the year" required />
+      <button type="submit">Submit & Reveal Surprise</button>
+    </form>
+  </div>
+
+  <div class="container section" id="surprise-section" style="position:relative;">
+    <h1>🎉 Surprise! 🎉</h1>
+    <p class="lead" style="font-size:1.7rem; font-weight: 700; text-shadow: 2px 2px 8px #9b3e00;">
+      May Allah bless you and give you a long life!
+    </p>
+  </div>
+
+  <canvas id="fireworks"></canvas>
+
+  <audio id="bg-music" loop>
+    <source src="https://cdn.pixabay.com/download/audio/2022/03/30/audio_f8b43e9f56.mp3?filename=happy-birthday-134113.mp3" type="audio/mpeg">
+    Your browser does not support the audio element.
+  </audio>
+
+  <script>
+    // Show initial container fade in
+    const welcomeSection = document.getElementById('welcome-section');
+    const missionSection = document.getElementById('mission-section');
+    const quizSection = document.getElementById('quiz-section');
+    const surpriseSection = document.getElementById('surprise-section');
+
+    // Music toggle
+    const musicToggleBtn = document.getElementById('music-toggle');
+    const bgMusic = document.getElementById('bg-music');
+    let musicPlaying = false;
+
+    musicToggleBtn.addEventListener('click', () => {
+      if(musicPlaying){
+        bgMusic.pause();
+        musicToggleBtn.textContent = '🔈';
+      } else {
+        bgMusic.play();
+        musicToggleBtn.textContent = '🔊';
+      }
+      musicPlaying = !musicPlaying;
+    });
+
+    // Fade in welcome container on load
+    window.addEventListener('load', () => {
+      welcomeSection.style.opacity = 1;
+      welcomeSection.style.transform = 'translateY(0)';
+    });
+
+    // Start Mission Button
+    document.getElementById('start-mission-btn').addEventListener('click', () => {
+      switchSection(welcomeSection, missionSection);
+    });
+
+    // Mission submit
+    document.getElementById('submit-mission-btn').addEventListener('click', () => {
+      const codeInput = document.getElementById('mission-input').value.trim().toLowerCase();
+      if(codeInput === 'cake') {
+        switchSection(missionSection, quizSection);
+      } else {
+        alert("Wrong secret code! Hint: It's something sweet & birthday related 🎂");
+      }
+    });
+
+    // Quiz submit
+    const quizForm = document.getElementById('quiz-form');
+    quizForm.addEventListener('submit', e => {
+      e.preventDefault();
+      const answer = document.getElementById('q1').value.trim();
+      if(answer === '1876'){
+        switchSection(quizSection, surpriseSection);
+        launchConfetti();
+        launchFireworks();
+      } else {
+        alert('Oops! That is not correct. Try again!');
+      }
+    });
+
+    // Function to fade out old section and fade in new section
+    function switchSection(oldSection, newSection){
+      oldSection.style.opacity = 0;
+      setTimeout(() => {
+        oldSection.classList.remove('active');
+        oldSection.style.display = 'none';
+
+        newSection.style.display = 'block';
+        setTimeout(() => {
+          newSection.style.opacity = 1;
+          newSection.classList.add('active');
+        }, 50);
+      }, 600);
+    }
+
+    // Initialize by showing only welcome section
+    [missionSection, quizSection, surpriseSection].forEach(s => s.style.display = 'none');
+    welcomeSection.style.display = 'block';
+    welcomeSection.style.opacity = 1;
+    welcomeSection.classList.add('active');
+
+    // --------------------
+    // Confetti code
+    // --------------------
+
+    function launchConfetti() {
+      const colors = ['#ff6f91', '#f8b500', '#ffde59', '#6bffb8', '#63dfff'];
+      const numConfetti = 150;
+
+      for(let i=0; i<numConfetti; i++) {
+        const confetti = document.createElement('div');
+        confetti.classList.add('confetti');
+        confetti.style.backgroundColor = colors[Math.floor(Math.random()*colors.length)];
+        confetti.style.left = Math.random() * window.innerWidth + 'px';
+        confetti.style.animationDuration = (Math.random() * 3 + 2) + 's';
+        confetti.style.animationDelay = (Math.random() * 2) + 's';
+        confetti.style.width = (Math.random() * 8 + 6) + 'px';
+        confetti.style.height = confetti.style.width;
+        confetti.style.borderRadius = (Math.random() * 3) + 'px';
+        document.body.appendChild(confetti);
+
+        confetti.addEventListener('animationend', () => {
+          confetti.remove();
+        });
+      }
+    }
+
+    // --------------------
+    // Fireworks animation with Canvas
+    // --------------------
+    const canvas = document.getElementById('fireworks');
+    const ctx = canvas.getContext('2d');
+    let cw, ch;
+    let fireworks = [];
+    let particles = [];
+    const gravity = 0.02;
+
+    // Resize canvas
+    function resizeCanvas(){
+      cw = window.innerWidth;
+      ch = window.innerHeight;
+      canvas.width = cw;
+      canvas.height = ch;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    // Firework constructor
+    class Firework {
+      constructor(sx, sy, tx, ty) {
+        this.x = sx;
+        this.y = sy;
+        this.sx = sx;
+        this.sy = sy;
+        this.tx = tx;
+        this.ty = ty;
+        this.distanceToTarget = dist(sx, sy, tx, ty);
+        this.distanceTraveled = 0;
+        this.coordinates = [];
+        this.coordinateCount = 3;
+        while(this.coordinateCount--) {
+          this.coordinates.push([this.x, this.y]);
+        }
+        this.angle = Math.atan2(ty - sy, tx - sx);
+        this.speed = 4;
+        this.acceleration = 1.05;
+        this.brightness = random(50, 70);
+        this.targetRadius = 8;
+      }
+      update(index) {
+        this.coordinates.pop();
+        this.coordinates.unshift([this.x, this.y]);
+
+        if(this.targetRadius < 8) {
+          this.targetRadius += 0.3;
+        } else {
+          this.targetRadius = 8;
+        }
+
+        this.speed *= this.acceleration;
+        let vx = Math.cos(this.angle) * this.speed;
+        let vy = Math.sin(this.angle) * this.speed;
+        this.distanceTraveled = dist(this.sx, this.sy, this.x + vx, this.y + vy);
+
+        if(this.distanceTraveled >= this.distanceToTarget) {
+          createParticles(this.tx, this.ty);
+          fireworks.splice(index, 1);
+        } else {
+          this.x += vx;
+          this.y += vy;
+        }
+      }
+      draw() {
+        ctx.beginPath();
+        ctx.moveTo(this.coordinates[this.coordinates.length -1][0], this.coordinates[this.coordinates.length -1][1]);
+        ctx.lineTo(this.x, this.y);
+        ctx.strokeStyle = 'hsl(' + random(0, 360) + ', 100%, ' + this.brightness + '%)';
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(this.tx, this.ty, this.targetRadius, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+    }
+
+    // Particle constructor
+    class Particle {
+      constructor(x, y) {
+        this.x = x;
+        this.y = y;
+        this.coordinates = [];
+        this.coordinateCount = 5;
+        while(this.coordinateCount--) {
+          this.coordinates.push([this.x, this.y]);
+        }
+        this.angle = random(0, Math.PI * 2);
+        this.speed = random(1, 6);
+        this.friction = 0.95;
+        this.gravity = gravity;
+        this.hue = random(0, 360);
+        this.brightness = random(50, 80);
+        this.alpha = 1;
+        this.decay = random(0.007, 0.015);
+      }
+      update(index) {
+        this.coordinates.pop();
+        this.coordinates.unshift([this.x, this.y]);
+        this.speed *= this.friction;
+        this.x += Math.cos(this.angle) * this.speed;
+        this.y += Math.sin(this.angle) * this.speed + this.gravity;
+        this.alpha -= this.decay;
+
+        if(this.alpha <= 0) {
+          particles.splice(index, 1);
+        }
+      }
+      draw() {
+        ctx.beginPath();
+        ctx.moveTo(this.coordinates[this.coordinates.length -1][0], this.coordinates[this.coordinates.length -1][1]);
+        ctx.lineTo(this.x, this.y);
+        ctx.strokeStyle = 'hsla(' + this.hue + ', 100%, ' + this.brightness + '%, ' + this.alpha + ')';
+        ctx.stroke();
+      }
+    }
+
+    // Utility functions
+    function random(min, max) {
+      return Math.random() * (max - min) + min;
+    }
+    function dist(aX, aY, bX, bY) {
+      const x = bX - aX;
+      const y = bY - aY;
+      return Math.sqrt(x*x + y*y);
+    }
+
+    // Create particles at x,y
+    function createParticles(x, y) {
+      let particleCount = 30;
+      while(particleCount--) {
+        particles.push(new Particle(x, y));
+      }
+    }
+
+    // Main loop
+    function loop() {
+      requestAnimationFrame(loop);
+      ctx.globalCompositeOperation = 'destination-out';
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.3)';
+      ctx.fillRect(0, 0, cw, ch);
+      ctx.globalCompositeOperation = 'lighter';
+
+      let i = fireworks.length;
+      while(i--) {
+        fireworks[i].draw();
+        fireworks[i].update(i);
+      }
+
+      let j = particles.length;
+      while(j--) {
+        particles[j].draw();
+        particles[j].update(j);
+      }
+    }
+
+    // Launch fireworks randomly
+    function launchFireworks() {
+      let count = 0;
+      const maxCount = 10;
+      const interval = setInterval(() => {
+        const startX = cw / 2;
+        const startY = ch;
+        const targetX = Math.random() * cw * 0.8 + cw * 0.1;
+        const targetY = Math.random() * ch * 0.5 + ch * 0.05;
+        fireworks.push(new Firework(startX, startY, targetX, targetY));
+        count++;
+        if(count >= maxCount) clearInterval(interval);
+      }, 400);
+      loop();
+    }
+
+  </script>
+
+</body>
+</html>
